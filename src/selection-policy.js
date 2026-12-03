@@ -42,9 +42,12 @@ export function assessArticle(title, source, excerpt = {}) {
     if (/의약품|약제|신약|치료제|임신중지약|비만주사|GLP.?1/i.test(title) && !titleImaging && !/의료기기|디지털의료/.test(title)) return reject("영상의료·의료기기와 관계없는 개별 의약품·급여 기사입니다.");
     const corePolicy = /검사\s*수가|검체검사|수가\s*(?:체계|개편)|상대가치|환산지수|관리급여|비급여\s*(?:관리|법|항목)|특수의료장비|병상공동활용|공동활용병상|상급종합병원/.test(title);
     const systemPolicy = /필수의료|국립대병원|국립대학교병원|의료전달체계|의료\s*전달체계/.test(title) && policyChange.test(title);
-    const devicePolicy = /의료기기법|디지털의료제품법|신의료기술평가|의료기기\s*(?:허가|인증)|혁신의료기술/.test(title);
+    // 공동활용병상제(CT·MRI 설치 기준)는 꼭 챙겨야 하는 주제라서 "폐지 논란"처럼 변화 단어가 달라도 고릅니다.
+    // 실제 제목 예: "공동병상 폐지 재추진", "병상공동활용제 폐지 논란", "공동활용 병상"
+    const bedSharingPolicy = /공동\s*(?:활용\s*|이용\s*)?병상|병상\s*공동\s*(?:활용|이용)/.test(title);
+    const devicePolicy =/의료기기법|디지털의료제품법|신의료기술평가|의료기기\s*(?:허가|인증)|혁신의료기술/.test(title);
     const imagingTechnology = titleImaging && /AI|인공지능/i.test(title) && /솔루션|장비|제품|기술/.test(title) && /개발|공급|도입|임상|허가/.test(title);
-    if (!(corePolicy && policyChange.test(title)) && !systemPolicy && !devicePolicy && !imagingTechnology && !(titleImaging && policyChange.test(title)) && !(leadImaging && /검사|진단|판독|의료기기|영상|수가|급여|규제/.test(title) && policyChange.test(title))) return reject("영상의료 제도·검사 수가·병원 지정 등 핵심 정책 변화와 관련성이 부족합니다.");
+    if (!(corePolicy && policyChange.test(title)) && !bedSharingPolicy && !systemPolicy && !devicePolicy && !imagingTechnology && !(titleImaging && policyChange.test(title)) && !(leadImaging && /검사|진단|판독|의료기기|영상|수가|급여|규제/.test(title) && policyChange.test(title))) return reject("영상의료 제도·검사 수가·병원 지정 등 핵심 정책 변화와 관련성이 부족합니다.");
     if (/다짐|기념|홍보|유공|표창/.test(title)) return reject("정책 변화보다 기관 홍보·행사에 해당합니다.");
     reason = imagingTechnology ? "의료영상 AI 기술의 개발·공급·임상 적용" : "영상의료 제도·검사 수가 또는 의료체계·병원 지정 변화";
   } else {

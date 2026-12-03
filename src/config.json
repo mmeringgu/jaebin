@@ -437,8 +437,8 @@
     },
     {
       "id": "B006",
-      "name": "빙 뉴스 검색: 특수의료장비·MRI",
-      "label": "빙 검색 · 특수의료장비·MRI",
+      "name": "빙 뉴스 검색: 특수의료장비·공동병상·MRI",
+      "label": "빙 검색 · 특수의료장비·공동병상·MRI",
       "status": "사용",
       "categories": [
         "company",
@@ -447,7 +447,7 @@
         "competitor"
       ],
       "url": "https://www.bing.com/",
-      "listingUrl": "https://www.bing.com/news/search?q=%28%ED%8A%B9%EC%88%98%EC%9D%98%EB%A3%8C%EC%9E%A5%EB%B9%84+OR+MRI+OR+%22%EC%9E%90%EA%B8%B0%EA%B3%B5%EB%AA%85%EC%98%81%EC%83%81%22+OR+%22%EC%9E%90%EA%B8%B0%EA%B3%B5%EB%AA%85%EC%9E%A5%EC%B9%98%22+OR+%22%EC%9E%90%EA%B8%B0%EA%B3%B5%EB%AA%85%EC%B4%AC%EC%98%81%22+OR+%22%EC%9E%90%EA%B8%B0%EA%B3%B5%EB%AA%85%EA%B2%80%EC%82%AC%22+OR+%22%EC%9E%90%EA%B8%B0+%EA%B3%B5%EB%AA%85%22+OR+%22magnetic+resonance%22%29&format=rss&setlang=ko&cc=KR&qft=sortbydate%3D%221%22",
+      "listingUrl": "https://www.bing.com/news/search?q=%28%ED%8A%B9%EC%88%98%EC%9D%98%EB%A3%8C%EC%9E%A5%EB%B9%84+OR+%EA%B3%B5%EB%8F%99%EB%B3%91%EC%83%81+OR+%EA%B3%B5%EB%8F%99%ED%99%9C%EC%9A%A9%EB%B3%91%EC%83%81+OR+%EB%B3%91%EC%83%81%EA%B3%B5%EB%8F%99%ED%99%9C%EC%9A%A9+OR+MRI+OR+%22%EC%9E%90%EA%B8%B0%EA%B3%B5%EB%AA%85%EC%98%81%EC%83%81%22+OR+%22%EC%9E%90%EA%B8%B0%EA%B3%B5%EB%AA%85%EC%9E%A5%EC%B9%98%22+OR+%22%EC%9E%90%EA%B8%B0%EA%B3%B5%EB%AA%85%EC%B4%AC%EC%98%81%22+OR+%22%EC%9E%90%EA%B8%B0%EA%B3%B5%EB%AA%85%EA%B2%80%EC%82%AC%22+OR+%22%EC%9E%90%EA%B8%B0+%EA%B3%B5%EB%AA%85%22+OR+%22magnetic+resonance%22%29&format=rss&setlang=ko&cc=KR&qft=sortbydate%3D%221%22",
       "kind": "bing"
     },
     {
@@ -719,6 +719,10 @@
         "병상공동활용",
         "특수의료장비",
         "공동활용병상",
+        "공동활용 병상",
+        "병상 공동활용",
+        "공동병상",
+        "공동이용병상",
         "영상의료장비",
         "영상진단장비"
       ],

@@ -143,13 +143,17 @@ function matchesPeriod(a,period){
  return a.date>=kstDate(days);
 }
 // 정렬
-// - 관련도순(기본): 중요 기사 먼저 → 맞은 키워드가 많은 기사 → 최신 기사
+// - 관련도순(기본): 중요 기사 먼저(중요 기사끼리는 최신 날짜순) → 맞은 키워드가 많은 기사 → 최신 기사
 // - 최신순: 날짜가 최근인 기사 먼저
 function sortRows(rows,sort){
  return rows.sort(function(a,b){
   const newer=compareNewest(a,b);
   if(sort==='new')return newer;
-  return (b.starred?1:0)-(a.starred?1:0)||(b.tags||[]).length-(a.tags||[]).length||newer;
+  const starFirst=(b.starred?1:0)-(a.starred?1:0);
+  if(starFirst)return starFirst;
+  // 둘 다 중요 기사면 날짜가 최근인 기사부터 보여줍니다.
+  if(a.starred&&b.starred)return newer;
+  return (b.tags||[]).length-(a.tags||[]).length||newer;
  });
 }
 // 발행일이 같으면 최근 수집 시각, 그것도 같으면 저장 번호가 큰 기사부터 고릅니다.

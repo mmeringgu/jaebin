@@ -62,6 +62,7 @@ export async function collectSource(env, source, scheduled = false) {
   await run(db, "DELETE FROM news_candidates WHERE expires_at<=CURRENT_TIMESTAMP");
   await run(db, "DELETE FROM collection_runs WHERE started_at<=datetime('now','-7 days')");
   await archiveOldArticles(env);
+  await clearOldStars(env); // ★를 누른 지 2주 지난 기사는 ★를 풉니다.
 
   if (!scheduled) {
     const recent = await first(db, "SELECT id FROM collection_runs WHERE source_id=? AND source_name=? AND started_at>datetime('now','-10 minutes')", [source.id, source.name]);
@@ -367,8 +368,23 @@ export async function addManualArticle(env, payload) {
   return { id: inserted.id, title, url };
 }
 
+// ★를 켜면 오늘 날짜를 starred_at에 적고, 끄면 지웁니다. (이미 ★인 기사를 다시 켜도 날짜는 그대로 둡니다)
 export async function setStar(env, articleId, starred) {
-  await run(env.DB, "UPDATE articles SET starred=?,impact_override=CASE WHEN ?=1 AND starred=1 THEN impact_override ELSE '' END WHERE id=?", [starred ? 1 : 0, starred ? 1 : 0, articleId]);
+  const today = koreaNow().day;
+  await run(env.DB, `UPDATE articles SET starred=?,
+    impact_override=CASE WHEN ?=1 AND starred=1 THEN impact_override ELSE '' END,
+    starred_at=CASE WHEN ?=0 THEN '' WHEN starred=1 AND starred_at<>'' THEN starred_at ELSE ? END
+    WHERE id=?`, [starred ? 1 : 0, starred ? 1 : 0, starred ? 1 : 0, today, articleId]);
+}
+
+// ★를 누른 지 2주(14일)가 지난 기사는 ★를 자동으로 풉니다. (기회·위협 표시도 함께 지워집니다)
+const STAR_KEEP_DAYS = 14;
+export async function clearOldStars(env) {
+  const today = koreaNow().day;
+  // 이 기능 전에 ★를 누른 기사는 날짜가 없으므로 오늘부터 2주를 셉니다.
+  await run(env.DB, "UPDATE articles SET starred_at=? WHERE starred=1 AND starred_at=''", [today]);
+  const cutoff = addDays(today, -STAR_KEEP_DAYS);
+  await run(env.DB, "UPDATE articles SET starred=0,impact_override='',starred_at='' WHERE starred=1 AND starred_at<=?", [cutoff]);
 }
 
 export async function setMemo(env, articleId, memo) {

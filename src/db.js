@@ -30,6 +30,8 @@ export async function addMissingColumns(db) {
     // 막혀 있어서(CHECK 규칙) 수집이 멈췄습니다. 그래서 따로 칸을 만들어 0/1로 표시합니다.
     "ALTER TABLE articles ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0",
     "ALTER TABLE articles ADD COLUMN archived INTEGER NOT NULL DEFAULT 0",
+    // ★를 누른 날짜(YYYY-MM-DD)입니다. 2주가 지나면 ★를 자동으로 풀 때 씁니다.
+    "ALTER TABLE articles ADD COLUMN starred_at TEXT NOT NULL DEFAULT ''",
   ];
   for (const sql of sqls) {
     try {
